@@ -46,7 +46,7 @@ install 首次从注册表安装固定版本，随即进行冻结锁/离线复�
 
 ## 4. 用户数据备份与恢复
 
-必须先停止旧 Host、Gateway、watchdog 和所有使用同一数据目录的进程。新 portable start 为前台官方 Host，结束时按 Ctrl+C；操作锁仍存在时 backup/restore 拒绝运行。崩溃后锁不自动删除：先由管理员证实无进程使用该 Home，再人工解除。脚本无法证明由其他启动器私自打开的 Host 已停止。
+必须先停止旧 Host、Gateway、watchdog 和所有使用同一数据目录的进程。新 portable start 为前台官方 Host，结束时按 Ctrl+C；SIGINT、SIGTERM、SIGHUP 会转给 Host，Host 退出后才释放操作锁，因此服务管理器的正常停止不会留下锁。操作锁仍存在时 backup/restore 拒绝运行。portable start 进程本身被强杀（SIGKILL、断电）后锁不自动删除：先由管理员证实无进程使用该 Home，再人工解除。脚本无法证明由其他启动器私自打开的 Host 已停止。
 
 ```sh
 node scripts/portable.cjs backup --home <STOPPED_PORTABLE_HOME> --out <NEW_PRIVATE_BACKUP>
