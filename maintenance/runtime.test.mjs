@@ -66,3 +66,15 @@ test('the watchdog runs a requested switch outside the maintenance lock and does
  assert(watchdog.indexOf('if (Test-Path -LiteralPath $taskSwitchJournal)')<watchdog.indexOf('Start-Process -FilePath $taskExe'),'the journal gates a restart while the lock is held');
  assert(lines.findIndex(line=>line.includes('-Action Restart'))>index,'the switch and queued restart are mutually exclusive');
 });
+
+test('hostLayout: a macOS app bundle or its Contents; any other folder keeps the Windows layout',()=>{
+ const {hostLayout}=createRequire(import.meta.url)('./runtime.cjs');
+ const base=fs.mkdtempSync(path.join(os.tmpdir(),'qqtk-layout-')),app=path.join(base,'DeepSeek Harness.app'),contents=path.join(app,'Contents');
+ try{
+  fs.mkdirSync(path.join(contents,'MacOS'),{recursive:true});
+  for(const root of [app,contents]){const l=hostLayout(root,'darwin');
+   assert.equal(l.bundle,true);assert.equal(l.root,contents);assert.equal(l.exe,path.join(contents,'MacOS','DeepSeek Harness'));assert.equal(l.archive,path.join(contents,'Resources','app.asar'));}
+  const flat=hostLayout(base,'darwin');assert.equal(flat.bundle,false);assert.equal(flat.exe,path.join(base,'DeepSeek Harness.exe'));assert.equal(flat.archive,path.join(base,'resources','app.asar'));
+  assert.equal(hostLayout(app,'win32').bundle,false,'Windows never reads an app bundle');
+ }finally{fs.rmSync(base,{recursive:true,force:true});}
+});

@@ -6,13 +6,13 @@ import {checkProfileBudgets} from './model-budget-check.mjs';
 //   pre-switch: --phase pre-switch --runtime <target> --profile <isolated candidate> --instance-profile <actual>
 //   post-switch: --phase post-switch --runtime <target> --profile <actual>
 import fs from 'node:fs';import os from 'node:os';import path from 'node:path';import {createHash} from 'node:crypto';import {spawnSync} from 'node:child_process';import {pathToFileURL} from 'node:url';import {createRequire} from 'node:module';
-const require=createRequire(import.meta.url),root=path.resolve(import.meta.dirname,'..'),versions=require('../versions.json'),yaml=require('js-yaml');
+const require=createRequire(import.meta.url),root=path.resolve(import.meta.dirname,'..'),versions=require('../versions.json'),yaml=require('js-yaml'),{hostLayout}=require('./runtime.cjs');
 const sha=f=>createHash('sha256').update(fs.readFileSync(f)).digest('hex'),load=f=>JSON.parse(fs.readFileSync(f,'utf8').replace(/^﻿/,''));
 
 // The Host manifest lives in app.asar, readable only through the Host's own Electron.
 function hostManifest(runtime){
- const exe=path.join(runtime,process.platform==='win32'?'DeepSeek Harness.exe':'deepseek-harness'),out=path.join(fs.mkdtempSync(path.join(os.tmpdir(),'pin-check-')),'m.json');
- try{spawnSync(exe,['-e',`const m=require(${JSON.stringify(runtime+'/resources/app.asar/package.json')}),d=require(${JSON.stringify(runtime+'/resources/app.asar/dsh/package.json')});require('fs').writeFileSync(${JSON.stringify(out)},JSON.stringify({desktop:m.version,dsh:d.version,channel:m.dshDesktopUpdateChannel,mandatoryPolicy:!!m.dshMandatoryUpdatePolicy}))`],{env:{...process.env,ELECTRON_RUN_AS_NODE:'1'},windowsHide:true});return load(out);}
+ const {exe,archive}=hostLayout(runtime),out=path.join(fs.mkdtempSync(path.join(os.tmpdir(),'pin-check-')),'m.json');
+ try{spawnSync(exe,['-e',`const m=require(${JSON.stringify(archive+'/package.json')}),d=require(${JSON.stringify(archive+'/dsh/package.json')});require('fs').writeFileSync(${JSON.stringify(out)},JSON.stringify({desktop:m.version,dsh:d.version,channel:m.dshDesktopUpdateChannel,mandatoryPolicy:!!m.dshMandatoryUpdatePolicy}))`],{env:{...process.env,ELECTRON_RUN_AS_NODE:'1'},windowsHide:true});return load(out);}
  finally{fs.rmSync(path.dirname(out),{recursive:true,force:true});}
 }
 export function checkProfile({runtime,profile,phase,instanceProfile,host,updater}){
@@ -24,7 +24,7 @@ export function checkProfile({runtime,profile,phase,instanceProfile,host,updater
   const real=p=>fs.realpathSync(p).toLowerCase(),candidate=real(profile),instance=real(instanceProfile);
   check(candidate!==instance&&!candidate.startsWith(instance+path.sep)&&!instance.startsWith(candidate+path.sep),'Candidate Profile must be isolated from instance Profile');
  }
- host??=hostManifest(runtime);facts.host={...host,asarSha256:runtime?sha(runtime+'/resources/app.asar'):undefined};
+ host??=hostManifest(runtime);facts.host={...host,asarSha256:runtime?sha(hostLayout(runtime).archive):undefined};
 check(host.dsh===versions.dsh,`Host DSH ${host.dsh} != pinned ${versions.dsh}`);
 const pkg=load(profile+'/package.json'),deps={...pkg.dependencies,...pkg.devDependencies};
 const workspace=fs.existsSync(profile+'/pnpm-workspace.yaml')?yaml.load(fs.readFileSync(profile+'/pnpm-workspace.yaml','utf8'))??{}:{};

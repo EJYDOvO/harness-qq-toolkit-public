@@ -1,6 +1,6 @@
 # 干净安装、数据迁移与回滚
 
-源码和用户数据分开迁移。以下命令只用于新目录；不要对运行中的原目录运行 prepare/restore。默认单 Owner 私聊，不开启群聊。Windows / DSH 0.2.3-alpha.2 / Node 24.22.3 是原生验证目标；Mac/Linux 的 GUI、原生权限、旧 Session 路径迁移尚未验收。
+源码和用户数据分开迁移。以下命令只用于新目录；不要对运行中的原目录运行 prepare/restore。默认单 Owner 私聊，不开启群聊。Windows / DSH 0.2.3-alpha.2 / Node 24.22.3 是原生验证目标；macOS 上已用官方 `DeepSeek Harness.app` 跑通隔离离线装配（见 [GENERIC-INTEGRATION](GENERIC-INTEGRATION.md)），Mac/Linux 的 GUI、原生权限、生产部署脚本（`manage.ps1`、watchdog、自启）与旧 Session 路径迁移尚未验收。
 
 ## 1. 安装公开依赖
 

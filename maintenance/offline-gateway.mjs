@@ -38,8 +38,8 @@ const until=async(test,ms,what)=>{const end=Date.now()+ms;while(!test()){if(Date
 await new Promise(r=>server.listen(0,'127.0.0.1',r));const base=`http://127.0.0.1:${server.address().port}`;
 // app.asar is readable only through the Host's own Electron runtime.
 function hostVersion(){
- const exe=path.join(runtime,process.platform==='win32'?'DeepSeek Harness.exe':'deepseek-harness'),out=path.join(path.dirname(home),path.basename(home)+'.version');
- require('node:child_process').spawnSync(exe,['-e',`require('fs').writeFileSync(${JSON.stringify(out)},require(${JSON.stringify(runtime+'/resources/app.asar/dsh/package.json')}).version)`],{env:{...process.env,ELECTRON_RUN_AS_NODE:'1'},windowsHide:true});
+ const {exe,archive}=require('./runtime.cjs').hostLayout(runtime),out=path.join(path.dirname(home),path.basename(home)+'.version');
+ require('node:child_process').spawnSync(exe,['-e',`require('fs').writeFileSync(${JSON.stringify(out)},require(${JSON.stringify(archive+'/dsh/package.json')}).version)`],{env:{...process.env,ELECTRON_RUN_AS_NODE:'1'},windowsHide:true});
  try{return fs.readFileSync(out,'utf8');}finally{fs.rmSync(out,{force:true});}
 }
 const report={ok:false,runtime:hostVersion(),qqNetwork:false,checks:[]};let host;
