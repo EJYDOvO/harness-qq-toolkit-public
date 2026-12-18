@@ -1,6 +1,6 @@
 # 干净安装、数据迁移与回滚
 
-源码和用户数据分开迁移。以下命令只用于新目录；不要对运行中的原目录运行 prepare/restore。默认单 Owner 私聊，不开启群聊。Windows / DSH 0.2.3-alpha.2 / Node 24.22.3 是原生验证目标；macOS 上已用官方 `DeepSeek Harness.app` 跑通隔离离线装配（见 [GENERIC-INTEGRATION](GENERIC-INTEGRATION.md)），Mac/Linux 的 GUI、原生权限、生产部署脚本（`manage.ps1`、watchdog、自启）与旧 Session 路径迁移尚未验收。
+源码和用户数据分开迁移。prepare 和 restore 只用于新目录，默认单 Owner 私聊，不开启群聊。Windows 和 macOS 的签名宿主验证见 [双仓验收记录](https://github.com/EJYDOvO/character-agent-v1/blob/main/docs/STATUS.md)。Mac 生产常驻、Linux 原生环境和跨系统旧会话路径迁移尚未完整验收。Windows 维护脚本不适用于 Mac。
 
 ## 1. 安装公开依赖
 
@@ -45,6 +45,8 @@ node scripts/portable.cjs verify --qqtk <QQTK_CLONE> --home <NEW_HOME>
 install 首次从注册表安装固定版本，随即进行冻结锁/离线复验。新 Home 内的 Profile/pnpm-lock.yaml 是该次完整依赖锁；升级与回滚必须连同包、补丁和私有配置一起保管。注册表不可用且没有完整缓存时安装会失败，不静默换版本。
 
 ## 4. 用户数据备份与恢复
+
+**以下命令仅适用于普通 portable Home。** 开启角色管理的 Home 使用角色注册表、绝对路径和 `data/character-current` 符号链接，通用 backup/restore 会拒绝此布局。不要移除链接、修改标志位或把单角色备份当成完整快照。切换中断后的自动恢复只处理角色切换事务。多角色服务使用父子进程共享的内核锁，锁文件存在不代表仍有进程持锁，详见 [维护说明](../maintenance/README.md)。
 
 必须先停止旧 Host、Gateway、watchdog 和所有使用同一数据目录的进程。新 portable start 为前台官方 Host，结束时按 Ctrl+C；SIGINT、SIGTERM、SIGHUP 会转给 Host，Host 退出后才释放操作锁，因此服务管理器的正常停止不会留下锁。操作锁仍存在时 backup/restore 拒绝运行。portable start 进程本身被强杀（SIGKILL、断电）后锁不自动删除：先由管理员证实无进程使用该 Home，再人工解除。脚本无法证明由其他启动器私自打开的 Host 已停止。
 

@@ -2,12 +2,14 @@
 
 DSH 的可复用 QQ 通信组件。普通 Agent 不需要 Character、Memory、Persona 或 Remote Ops 即可接入 QQ。
 
+[开发入口](AGENTS.md) · [两仓进度与验收](https://github.com/EJYDOvO/character-agent-v1/blob/main/docs/STATUS.md) · [版本清单](versions.json)
+
 | 组件 | 固定源码基线 |
 |---|---|
-| DSH | 0.2.3-alpha.2，用户自行安装官方发行包（Conversation Manager 0.1.0-test.7） |
+| DSH | 0.2.3-alpha.2，用户自行安装官方发行包 |
 | QQ Bot / SDK | 0.5.2 / 1.0.5，必须配套应用两份补丁 |
-| Agent I/O / Conversation Manager | 0.1.0-test.9 / 0.1.0-test.4（已部署：test.8 / test.3） |
-| Identity & Access（可选，默认关闭） | 0.1.0-test.2 |
+| Agent I/O / Conversation Manager | 0.1.0-test.9 / 0.1.0-test.7 |
+| Identity & Access（可选，默认关闭） | 0.1.0-test.3 |
 | Remote Ops（可选） | 1.1.1-test.3 |
 | 构建工具 | Node 24.22.3、锁定依赖、pnpm 11.7.0 |
 
@@ -29,7 +31,7 @@ DSH 的可复用 QQ 通信组件。普通 Agent 不需要 Character、Memory、P
 
 `portable prepare` 只写新空目录；`install` 固定版本、应用补丁并冻结生成锁文件；`verify` 校验 tarball 和补丁逐文件哈希。凭据由本地环境变量提供。连接真实 QQ 前必须审查唯一 Owner 白名单和数据恢复结果。
 
-Windows DSH 0.2.3-alpha.2 是当前候选的隔离原生验证目标；此前 rc.1 的验收记录只适用于当时提交。构建脚本允许显式 runtimeExecutable/resourcesDirectory，不能据此宣称已经支持跨系统无损恢复。
+Windows 与 macOS 的 Alpha.2 原生门禁均在隔离环境运行，真实 QQ 与跨系统迁移另行验收。构建脚本允许显式 runtimeExecutable/resourcesDirectory，不能据此宣称已经支持跨系统无损恢复。
 
 ## 接口与维护
 

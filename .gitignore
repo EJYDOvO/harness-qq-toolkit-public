@@ -27,6 +27,8 @@
 # Local agent guidance and publication notes are not published.
 [Aa][Gg][Ee][Nn][Tt].[Mm][Dd]
 [Aa][Gg][Ee][Nn][Tt][Ss].[Mm][Dd]
+# Only the repository root contains shared development instructions.
+!/AGENTS.md
 [Pp][Uu][Bb][Ll][Ii][Cc][Aa][Tt][Ii][Oo][Nn].[Mm][Dd]
 
 # Generated private installation state and packages

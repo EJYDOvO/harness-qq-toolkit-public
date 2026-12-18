@@ -1,6 +1,6 @@
 # 可选诊断契约 v1
 
-Agent I/O test.8 在包内提供 `./diagnostics`，不是日志服务或新插件。Character、QQ、Interaction、HITL、通知、Remote Ops 和 Manager 各自产生观察事件，业务权威与持久写入者不变。
+Agent I/O 自 test.8 起在包内提供 `./diagnostics`，不是日志服务或新插件。Character、QQ、Interaction、HITL、通知、Remote Ops 和 Manager 各自产生观察事件，业务权威与持久写入者不变。
 
 ## 开关与容量
 

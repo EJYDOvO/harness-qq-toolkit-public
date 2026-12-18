@@ -1,6 +1,6 @@
 # 可选 Agent Interaction 适配
 
-当前配套 Character test.28、Interaction test.9、Agent I/O test.8 与 Conversation Manager test.3；目标 DSH rc.3、QQ0.5.2/SDK1.0.5。安装见 [恢复](RESTORE.md)，不以历史部署说明替代当前实机验收。停用 Interaction 保留普通 Agent/I/O 发送，Typing 在轮换、回收及卸载时清理。
+当前配套提交和验证环境见 [双仓状态](https://github.com/EJYDOvO/character-agent-v1/blob/main/docs/STATUS.md) 与 [版本清单](../versions.json)。安装见 [恢复](RESTORE.md)。停用 Interaction 保留普通 Agent/I/O 发送，Typing 在轮换、回收及卸载时清理。
 
 ## 契约
 
@@ -39,6 +39,6 @@ QQ 配置 deliveryDiagnostics:true（默认 false），无需启用 debug。文�
 
 ## 验证、升级与回滚
 
-轻量测试包含日志脱敏/轮转/失败隔离；SDK 隔离覆盖回执回调、缺失编号、观察器异常、4501/5001/10001 字符、取消、重试和跨平台隔离。本轮 37 项轻量检查通过（含 kind/dynamic/source/intervene 枚举脱敏、按输入选择目标、来源委托、主动回退失败诊断、运行期入站交给 intervene 与 typing 保活），SDK 隔离 33 项沿用上轮结果；实际 rc.3 Host 交互与两进程恢复通过，Provider/Sender/API 为合成替身，不证明手机收件或重复问题消失。
+轻量测试包含日志脱敏/轮转/失败隔离；SDK 隔离覆盖回执回调、缺失编号、观察器异常、4501/5001/10001 字符、取消、重试和跨平台隔离。历史 rc.3 组合（Character test.28、Interaction test.9、Agent I/O test.8、Conversation Manager test.3、QQ 0.5.2、SDK 1.0.5）的 37 项轻量检查通过（含 kind/dynamic/source/intervene 枚举脱敏、按输入选择目标、来源委托、主动回退失败诊断、运行期入站交给 intervene 与 typing 保活），SDK 隔离 33 项沿用上轮结果；实际 rc.3 Host 交互与两进程恢复通过，Provider/Sender/API 为合成替身，不证明手机收件或重复问题消失。
 
 从维护源码重建并检查两份补丁；候选 Profile 离线安装、冻结锁文件，逐文件比对安装产物。不要修改官方 DSH 或已安装包。升级/回滚匹配 Interaction、Core 配置、QQ/SDK 补丁、锁文件、自有维护快照和旧 Profile；保留新数据，无 Memory Schema 迁移。
